@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>يارا محمد | مصممة جرافيك ومطورة Front-End</title>
+    <!-- Font Awesome 6 CDN (أيقونات احترافية) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Cairo (يدعم العربية بسلاسة) -->
+    <link href="https://www.facebook.com/profile.php?id=61573396179122يمكنك إضافة رابط التواصل (واتساب أو لينكد إن) في متغير manualContactLink داخل الكود أو استخدام الزر." rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #f8f9ff 0%, #eef2fa 100%);
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            padding: 30px 20px;
+        }
+
+        /* حاوية رئيسية */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(0px);
+            border-radius: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* تنسيق الهيدر والمناطق */
+        header {
+            background: linear-gradient(135deg, #1e2f4e, #0f1a2f);
+            padding: 2rem 2rem 1.8rem;
+            color: white;
+            text-align: center;
+            border-bottom: 5px solid #ffb347;
+            position: relative;
+        }
+
+        /* صورة البروفايل */
+        .profile-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffb347;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: #f0f2f5;
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.03);
+        }
+
+        .name {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            word-break: keep-all;
+        }
+
+        .badge {
+            background: #ffb347;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e2a3e;
+            font-size: 1rem;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 25px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.12);
+            padding: 12px 20px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .contact-bar i {
+            margin-left: 8px;
+            color: #ffb347;
+        }
+
+        .contact-bar span, .contact-bar a {
+            color: #f0f3fa;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .contact-bar a:hover {
+            color: #ffb347;
+            text-decoration: underline;
+        }
+
+        /* محتوى الشبكة */
+        .grid-main {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 28px;
+            padding: 35px 35px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-main {
+                grid-template-columns: 1fr;
+                padding: 25px 20px;
+            }
+            .name {
+                font-size: 2.2rem;
+            }
+            .profile-img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        /* البطاقات الجانبية واليمينية */
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03), 0 6px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+        }
+
+        .card-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            border-right: 6px solid #ffb347;
+            padding-right: 16px;
+            margin-bottom: 22px;
+            color: #0f2b3d;
+        }
+
+        .info-item {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .info-icon {
+            width: 32px;
+            color: #ffb347;
+            font-size: 1.25rem;
+        }
+
+        .info-text {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .skills-tag {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .skill-badge {
+            background: #f0f2f8;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1f3b4c;
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skill-badge i {
+            margin-left: 6px;
+            color: #ff914d;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .project-item {
+            background: #fefcf5;
+            border-radius: 24px;
+            padding: 16px 20px;
+            border-right: 4px solid #ffb347;
+            transition: 0.2s;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .project-title i {
+            color: #ff914d;
+            font-size: 1.2rem;
+        }
+
+        .project-desc {
+            color: #2c3e4e;
+            font-size: 0.9rem;
+            padding-right: 28px;
+        }
+
+        .language-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lang-card {
+            background: #eef2ff;
+            border-radius: 28px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .lang-level {
+            font-weight: 400;
+            color: #5a6e7c;
+            font-size: 0.8rem;
+            margin-right: 6px;
+        }
+
+        .goal-badge {
+            background: #fffbeb;
+            border-radius: 30px;
+            padding: 10px 16px;
+            font-weight: 600;
+            border: 1px dashed #ffb347;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            background: #0f1722;
+            color: #b9c7d9;
+            padding: 22px;
+            font-size: 0.85rem;
+            border-top: 1px solid #2d3a4b;
+        }
+
+        .comment-highlight {
+            background: #f1f9fe;
+            border-right: 4px solid #ffb347;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: monospace;
+            color: #2c5282;
+            margin-top: 10px;
+        }
+
+        button.small-copy {
+            background: none;
+            border: none;
+            color: #ff914d;
+            margin-right: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        button.small-copy:hover {
+            color: #c2410c;
+        }
+        a {
+            text-decoration: none;
+        }
+        hr {
+            margin: 18px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to left, #ddd, transparent);
+        }
+        /* زر تغيير الصورة */
+        .img-edit-btn {
+            background: rgba(0,0,0,0.6);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .img-edit-btn:hover {
+            background: #ffb347;
+            color: #1e2a3e;
+        }
+        .image-control {
+            text-align: center;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <!-- صورة البروفايل مع إمكانية التعديل -->
+        <div class="profile-wrapper">
+            <img id="profileImage" class="profile-img" src="IMG-20250727-WA0004.jpg" alt="صورة يارا محمد">
+        </div>
+        <div class="image-control">
+            <button id="changeImageBtn" class="img-edit-btn"><i class="fas fa-camera"></i> تغيير الصورة</button>
+            <button id="resetImageBtn" class="img-edit-btn" style="background:#4a5568;"><i class="fas fa-undo-alt"></i> استعادة الافتراضية</button>
+        </div>
+        <div class="name">يارا محمد سيد علي</div>
+        <div class="badge">
+            <i class="fas fa-laptop-code"></i> مطورة Front-End | مصممة جرافيك  | تايبست
+        </div>
+        <div class="contact-bar">
+            <div><i class="fas fa-envelope"></i> swly9351@gmail.com</div>
+            <!-- قسم التواصل: سيبي كومينت ف الكود عشان تحطي الرابط يدويًا -->
+            <!-- TODO (تواصل): ضعي هنا رابط حسابك على LinkedIn، واتساب، أو أي رابط تواصل -->
+            <div class="comment-highlight" style="background: rgba(255,255,255,0.1); padding: 5px 15px;">
+                <i class="fab fa-whatsapp"> <a href="https://www.facebook.com/profile.php?id=61573396179122" target="_blank">Facebook</a></div></i> 
+                <button class="small-copy" onclick="copyContactNote()" title="نسخ التذكير"><i class="fas fa-copy"></i></button>
+            </div>
+            <div><i class="fas fa-map-marker-alt"></i> محافظة الفيوم ـ محطة سيلا</div>
+        </div>
+    </header>
+
+    <div class="grid-main">
+        <!-- العمود الأيمن (الجانب الأيمن في RTL) معلومات شخصية وتعليم ومهارات ولغات -->
+        <div class="right-side">
+            <!-- التعليم + التخصص -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-graduation-cap" style="margin-left: 12px;"></i> التعليم والتخصص</div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-school"></i></div>
+                    <div class="info-text"><strong>    اكاديمية الحياة</strong> — تكنولوجيا المعلومات</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="info-text"><strong>تخصصي الدقيق:</strong> تكنولوجيا المعلومات (IT)</div>
+                </div>
+                <hr>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="info-text"><strong>الأهداف المهنية:</strong></div>
+                </div>
+                <div class="goal-badge">
+                    <i class="fas fa-paintbrush"></i> مصممة جرافيك &nbsp;|&nbsp;
+                    <i class="fas fa-code"></i> Front-End Developer &nbsp;|&nbsp;
+                    <i class="fas fa-keyboard"></i> تايبست (Typist / Data entry)
+                </div>
+                <div class="comment-highlight" style="margin-top: 18px;">
+                    <i class="fas fa-lightbulb"></i> شغوفة بتطوير واجهات جذابة وتجربة مستخدم استثنائية.
+                </div>
+            </div>
+
+            <!-- المهارات التقنية والشخصية -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-cogs"></i> المهارات التقنية</div>
+                <div class="skills-tag">
+                    <span class="skill-badge"><i class="fab fa-html5"></i> HTML</span>
+                    <span class="skill-badge"><i class="fab fa-css3-alt"></i> CSS</span>
+                    <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+                    <span class="skill-badge"><i class="fas fa-camera"></i> Photoshop</span>
+                    <span class="skill-badge"><i class="fab fa-wordpress"></i> وورد</span>
+                    <span class="skill-badge"><i class="fas fa-file-excel"></i> إكسل</span>
+                    <span class="skill-badge"><i class="fas fa-chart-line"></i> باوربوينت</span>
+                </div>
+                <div class="card-title" style="margin-top: 24px;"><i class="fas fa-users"></i> المهارات الشخصية</div>
+                <div class="skills-tag">
+                    <span class="skill-badge"><i class="fas fa-comments"></i> التواصل الفعال</span>
+                    <span class="skill-badge"><i class="fas fa-people-arrows"></i> العمل ضمن فريق</span>
+                    <span class="skill-badge"><i class="fas fa-clock"></i> إدارة الوقت</span>
+                </div>
+            </div>
+
+            <!-- اللغات -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-language"></i> اللغات</div>
+                <div class="language-list">
+                    <div class="lang-card">العربية <span class="lang-level">(لغة أم)</span></div>
+                    <div class="lang-card">اللغة الكورية <span class="lang-level">(مستوى متوسط - متقدم)</span></div>
+                    <div class="lang-card">اللغة الصينية <span class="lang-level">(مستوى مبتدئ)</span></div>
+                </div>
+                <div class="comment-highlight" style="margin-top: 16px;">
+                    <i class="fas fa-heart" style="color:#ff6b6b;"></i> أتعلم الكورية لتعزيز فرص العمل في مجال التصميم والتقنية.
+                </div>
+            </div>
+        </div>
+
+        <!-- العمود الأيسر: المشاريع والتجارب + سيرة إضافية -->
+        <div class="left-side">
+            <!-- المشاريع الأساسية -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-folder-open"></i> المشاريع المنفذة</div>
+                <div class="project-list">
+                    <div class="project-item">
+                        <div class="project-title"><i class="fas fa-utensils"></i> مطعم الذواقة</div>
+                        <div class="project-desc">تصميم نموذج تجريبي لموقع مطعم متجاوب، واجهات جذابة مع قوائم طعام وحجز طاولات (HTML/CSS/JS).</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-title"><i class="fas fa-chalkboard-user"></i> منصة مركز الحياة</div>
+                        <div class="project-desc">منصة تعليمية إلكترونية تقدم خدمات المركز المهني، تشمل دورات وتقييمات، بواجهة عصرية.</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-title"><i class="fas fa-moon"></i> أذكار رمضان</div>
+                        <div class="project-desc">تطبيق ويب للأذكار اليومية وأدعية رمضان بتصميم هادئ، مع خاصية تغيير الخلفيات وإشعارات.</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-title"><i class="fas fa-leaf"></i> باقات الورد</div>
+                        <div class="project-desc">منصة لعرض باقات الورد والتنسيقات الزهرية، قابلة للتخصيص مع أضف إلى السلة (نموذج تجريبي).</div>
+                    </div>
+                </div>
+                <div class="comment-highlight" style="margin-top: 12px;">
+                    <i class="fas fa-code-branch"></i> جميع المشاريع تحتوي على تصميمات مبتكرة وتجربة مستخدم سلسة.
+                </div>
+            </div>
+
+            <!-- بطاقة إضافية: الهدف الفني + تايبست -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-rocket"></i> مجالاتي المستهدفة</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 10px;">
+                    <span style="background: #1e2f4e; color:white; padding: 6px 18px; border-radius: 40px;"><i class="fas fa-palette"></i> مصممة جرافيك</span>
+                    <span style="background: #ff914d; color:#1e2a3e; padding: 6px 18px; border-radius: 40px;"><i class="fab fa-figma"></i> Front-End</span>
+                    <span style="background: #2c7a7b; color:white; padding: 6px 18px; border-radius: 40px;"><i class="fas fa-print"></i> تايبست (طباعة وتنسيق)</span>
+                </div>
+                <p style="margin-top: 8px;"><i class="fas fa-check-circle" style="color:#2b9348;"></i> أمتلك خبرة في تحويل التصاميم إلى كود تفاعلي، وإنتاج محتوى مرئي باستخدام فوتوشوب، ودقة عالية في إدخال البيانات.</p>
+            </div>
+
+            <!-- نموذج اتصال بسيط + ملاحظة يدوية للـ (تواصل) -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-address-card"></i> تواصل معي</div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-at"></i></div>
+                    <div class="info-text">swly9351@gmail.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="info-text" id="dynamicContactDisplay">
+                        <span style="color:#5a6874;">[يرجى إضافة رابط التواصل يدويًا من خلال كود التعليق]</span>
+                    </div>
+                </div>
+                <!-- تعليمات واضحة لتعديل رابط التواصل كما طلبتِ: سيبي كومينت عشان تحطي يدوي -->
+                <div class="comment-highlight" style="background:#fff3e0; border-right-color:#e67e22;">
+                    <i class="fas fa-pen-fancy"></i> <strong>ملاحظة التعديل اليدوي لبيانات التواصل:</strong><br>
+                    يمكنك تعديل الرابط أو النص الخاص بالتواصل من خلال متغير JavaScript المسمى <code>manualContactLink</code> الموجود في نهاية الكود، أو استبدال النص في العنصر الذي يحمل id="dynamicContactDisplay". 
+                    <br>👇 مثال : قومي بوضع رابط الوتساب أو لينكد إن مباشرة.
+                    <hr>
+                    <button id="editContactBtn" style="background:#ffb347; border:none; padding:6px 16px; border-radius:30px; color:#1e2a3e; font-weight:bold; margin-top:8px; cursor:pointer;"><i class="fas fa-link"></i> إضافة رابط التواصل الآن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-code"></i> بروتوفوليو تفاعلي — يارا محمد سيد علي | تصميم عصري يعكس المهارات والخبرات
+        <br><small>آخر تحديث: 2026 | جميع النماذج تجريبية تعكس الكفاءات التقنية</small>
+    </footer>
+</div>
+
+<script>
+    // ======================= البيانات الأساسية و التوافق =======================
+    // هنا يمكنك تحديث بيانات التواصل يدويًا بسهولة (سيبي كومينت كما طلبت)
+    // قومي بوضع رابط التواصل الخاص بك (مثلاً رابط واتساب, لينكد إن, تيليجرام)
+    let manualContactLink = "";   // <-- ضعي هنا يدويًا الرابط المطلوب مثلاً "https://wa.me/20123456789"
+    let manualContactText = "رابط التواصل (أضف يدويًا)";   // النص الظاهر
+    
+    // صورة البروفايل - يمكن تعديل الرابط بسهولة
+    let currentProfileImage = "https://randomuser.me/api/portraits/women/68.jpg";
+    const defaultProfileImage = "https://randomuser.me/api/portraits/women/68.jpg";
+    const profileImgElement = document.getElementById("profileImage");
+    
+    // تحديث الصورة
+    function updateProfileImage(newSrc) {
+        if (newSrc && newSrc.trim() !== "") {
+            currentProfileImage = newSrc;
+            profileImgElement.src = currentProfileImage;
+        } else {
+            alert("الرجاء إدخال رابط صورة صحيح");
+        }
+    }
+    
+    // تغيير الصورة عبر رابط مخصص
+    document.getElementById("changeImageBtn")?.addEventListener("click", () => {
+        let imgUrl = prompt("أدخل رابط الصورة الجديدة (يفضل رابط مباشر لصورة شخصية):", currentProfileImage);
+        if (imgUrl && imgUrl.trim() !== "") {
+            updateProfileImage(imgUrl.trim());
+        } else if (imgUrl === "") {
+            alert("لم يتم إدخال رابط، الصورة كما هي.");
+        }
+    });
+    
+    // استعادة الصورة الافتراضية
+    document.getElementById("resetImageBtn")?.addEventListener("click", () => {
+        updateProfileImage(defaultProfileImage);
+    });
+    
+    const contactDisplaySpan = document.getElementById("dynamicContactDisplay");
+    const contactPlaceholderSpan = document.getElementById("contactPlaceholder");
+    
+    function updateContactUI() {
+        // تحديث قسم التواصل في الشريط العلوي و القسم الداخلي
+        if (manualContactLink && manualContactLink.trim() !== "") {
+            let validLink = manualContactLink;
+            if (!validLink.startsWith("http") && !validLink.startsWith("https")) {
+                validLink = "https://" + validLink;
+            }
+            const contactHtml = `<a href="${validLink}" target="_blank" style="color:#ffb347; font-weight:500;"><i class="fab fa-whatsapp"></i> ${manualContactText}</a>`;
+            if (contactDisplaySpan) contactDisplaySpan.innerHTML = contactHtml;
+            if (contactPlaceholderSpan) contactPlaceholderSpan.innerHTML = `<a href="${validLink}" target="_blank" style="color:#ffd966;">${manualContactText}</a>`;
+        } else {
+            if (contactDisplaySpan) {
+                contactDisplaySpan.innerHTML = `<span style="color:#ff8c42;">⚠️ لم يتم إضافة رابط التواصل بعد. استخدمي الزر الموجود لإضافته يدويًا.</span>`;
+            }
+            if (contactPlaceholderSpan) {
+                contactPlaceholderSpan.innerHTML = `[ضعي رابط التواصل هنا يدويًا] <i class="fas fa-arrow-left"></i>`;
+            }
+        }
+    }
+    
+    // دالة لنسخ التذكير للتواصل 
+    window.copyContactNote = function() {
+        let noteText = "يمكنك إضافة رابط التواصل (واتساب أو لينكد إن) في متغير manualContactLink داخل الكود أو استخدام الزر.";
+        navigator.clipboard.writeText(noteText).then(() => {
+            alert("📋 تم نسخ التذكير: " + noteText);
+        }).catch(() => {
+            prompt("انسخ هذا الرابط يدويًا:", noteText);
+        });
+    };
+    
+    // وظيفة تفاعلية لتعديل الرابط بسهولة عبر نافذة منبثقة
+    document.getElementById("editContactBtn")?.addEventListener("click", function() {
+        let newLink = prompt("✏️ أدخل رابط التواصل الخاص بك (مثل: https://wa.me/201234567890 أو رابط LinkedIn):", manualContactLink);
+        if (newLink !== null && newLink.trim() !== "") {
+            manualContactLink = newLink.trim();
+            let newText = prompt("أدخل النص الظاهر للرابط (مثلاً: واتساب / لينكد إن الخاصة بي):", "تواصل معي");
+            if (newText !== null && newText.trim() !== "") manualContactText = newText.trim();
+            else manualContactText = "رابط التواصل";
+            updateContactUI();
+            alert("✅ تم تحديث رابط التواصل بنجاح! سيظهر في الشريط العلوي وقسم التواصل.");
+        } else if (newLink === "") {
+            alert("⚠️ الرابط لا يمكن أن يكون فارغًا، إذا أردت حذف الرابط اترك الخانة فارغة لكن يُفضل إضافة رابط حقيقي.");
+        }
+    });
+    
+    // إضافة بعض البيانات التفاعلية
+    window.addEventListener("DOMContentLoaded", () => {
+        updateContactUI();
+        // تأثير بسيط عند التمرير للبطاقات
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', (e) => {
+                card.style.transition = '0.25s';
+            });
+        });
+        console.log("✅ بروتوفوليو يارا جاهز، يمكنك تغيير الصورة بكل سهولة عبر الأزرار الموجودة أعلى الهيدر");
+    });
+</script>
+<!-- 
+    💡 تعليمات سريعة لإضافة صورة شخصية:
+    1️⃣ استخدمي زر "تغيير الصورة" أعلى الهيدر مباشرةً، ثم الصقي رابط الصورة التي تريدينها.
+    2️⃣ نصيحة: يمكنك رفع الصورة على موقع مجاني مثل imgbb.com أو postimages.org والحصول على رابط مباشر.
+    3️⃣ إذا أردت تعديل الصورة يدويًا داخل الكود: ابحثي عن const defaultProfileImage وغيري الرابط.
+    
+    💡 تعليمات إضافة رابط التواصل:
+    1️⃣ استخدمي الزر الموجود في بطاقة "تواصل معي" أو ابحثي عن let manualContactLink = "";
+    2️⃣ ضعي الرابط بين علامتي التنصيص.
+    
+    تم إضافة الصورة مع خيارين: تغيير الصورة بأي رابط، واستعادة الصورة الافتراضية.
+    جميع بياناتك مذكورة: الاسم، التعليم، المهارات، المشاريع، اللغات، الأهداف الثلاثة.
+-->
+</body>
+</html>
